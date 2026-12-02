@@ -121,6 +121,12 @@ h2 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-heig
 .try-error { margin-bottom: 0.85rem; }
 .try-done:target, .try-done.is-shown, .try-error:target { display: block; }
 .try:has(.try-done:target) .try-form, .try.is-done .try-form, .try.is-done .try-error { display: none; }
+/* Once signed up, the invitation goes: the confirmation takes its place, and the notice of what
+   is done with the answers stays below it. */
+.try:has(.try-done:target), .try.is-done { grid-template-columns: minmax(0, 1fr); }
+.try:has(.try-done:target) .try-side, .try.is-done .try-side { order: -1; }
+.try:has(.try-done:target) .try-copy > :not(.try-legal), .try.is-done .try-copy > :not(.try-legal) { display: none; }
+.try:has(.try-done:target) .try-legal, .try.is-done .try-legal { margin-top: 0; }
 @media (max-width: 48rem) { .try { grid-template-columns: minmax(0, 1fr); } }
 
 /* Footer: the privacy policy and the contact address. */
