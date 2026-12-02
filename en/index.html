@@ -94,22 +94,46 @@ h2 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-heig
 
 .who { margin: 0; color: var(--muted); }
 
-/* Invitation to try SmartCharge: the copy of the form and its QR, at the end of the page. */
-.try { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.75rem 2rem; background: var(--panel); border-radius: 14px; padding: 1.5rem 1.75rem; }
+/* Invitation to try SmartCharge: the copy and the sign-up form, at the end of the page. */
+.try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 1.75rem 2.5rem; background: var(--panel); border-radius: 14px; padding: 1.5rem 1.75rem; scroll-margin-top: 1.5rem; }
 .try-copy { display: flex; flex-direction: column; gap: 0.55rem; min-width: 0; }
 .try-copy p { margin: 0; color: var(--muted); max-width: 34rem; }
-.try-copy .btn { align-self: flex-start; margin-top: 0.4rem; }
+.try-copy .try-legal { font-size: 0.85rem; margin-top: 0.4rem; }
+.try a:not(.btn) { color: var(--accent); }
+.try-side { min-width: 0; }
+.try-form { display: flex; flex-direction: column; gap: 0.85rem; margin: 0; }
+.field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.95rem; font-weight: 500; }
+.field .opt { color: var(--muted); font-weight: 400; }
+.field input { font: inherit; font-weight: 400; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid var(--soft); border-radius: 8px; padding: 0.6rem 0.75rem; min-width: 0; }
+.field input::placeholder { color: var(--muted); opacity: 0.8; }
+.field input:focus-visible, .consent input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.consent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.6rem; align-items: start; font-size: 0.9rem; color: var(--muted); }
+.consent input { width: 1.15rem; height: 1.15rem; margin: 0.1rem 0 0; accent-color: var(--accent); }
+.try-form .btn { align-self: flex-start; border: 0; cursor: pointer; }
+.try-form .btn:disabled { opacity: 0.6; cursor: progress; }
+.try-status { margin: 0; min-height: 1.4em; font-size: 0.95rem; }
+/* A field a person never sees and a bot fills in; the Worker drops any answer that carries it. */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+/* The result. The script shows it in place; without the script the Worker sends the browser
+   back to #alta-ok or #alta-error, and :target shows it. */
+.try-done, .try-error { display: none; margin: 0; }
+.try-done { font-family: var(--display); font-weight: 700; font-size: 1.15rem; line-height: 1.3; }
+.try-error { margin-bottom: 0.85rem; }
+.try-done:target, .try-done.is-shown, .try-error:target { display: block; }
+.try:has(.try-done:target) .try-form, .try.is-done .try-form, .try.is-done .try-error { display: none; }
+@media (max-width: 48rem) { .try { grid-template-columns: minmax(0, 1fr); } }
 
-/* Call to action: the same form, as a button under the lead and in the invitation. */
+/* Footer: the privacy policy and the contact address. */
+.foot { margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.04em; }
+.foot a { color: var(--muted); }
+.foot a:hover { color: var(--accent); }
+
+/* Call to action: a button under the lead that jumps to the sign-up form at the end. */
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 0; }
 .cta span { color: var(--muted); font-size: 0.95rem; }
 .btn { display: inline-block; background: var(--accent); color: var(--on-accent); font-family: var(--display); font-weight: 700; font-size: 1rem; line-height: 1.2; padding: 0.7rem 1.2rem; border-radius: 10px; text-decoration: none; }
 .btn:hover { filter: brightness(1.08); }
 .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.try-qr { margin: 0; padding: 0.85rem; background: #ffffff; border-radius: 12px; box-shadow: 0 0 0 1px rgba(19, 28, 43, 0.08); justify-self: end; }
-.try-qr svg { display: block; width: 12rem; height: 12rem; }
-.try-qr figcaption { margin-top: 0.45rem; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: #586579; text-align: center; }
-@media (max-width: 48rem) { .try { grid-template-columns: minmax(0, 1fr); } .try-qr { justify-self: start; } }
 
 /* The short, from the header: a silent preview that opens the intro's player, with sound.
    Hidden without JavaScript, which is what opens the player. */
@@ -223,7 +247,7 @@ figure.night .msg:nth-of-type(4) { animation-delay: 2.2s; }
     </nav>
     <h1>Your car, ready when you need it. <span>SmartCharge, your charging assistant.</span></h1>
     <p class="lead">If you charge your electric car at home, you want three things: plenty of range to use it, looking after the battery and paying as little as possible. Today, getting all three is up to you.</p>
-    <p class="cta"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSegVBkytMitAPOmX4jONG4cud7cyW_b4FZg2fkfhePeDCZXfw/viewform" target="_blank" rel="noopener">I want to try it</a><span>For Tesla, for now.</span></p>
+    <p class="cta"><a class="btn" href="#probar">I want to try it</a><span>For Tesla, for now.</span></p>
     <!-- The short film, its preview and the card loops live in the site repository, under /media/,
          committed by hand like the icons: build-site.py does not copy them. Opened from disk, no video plays. -->
     <button type="button" class="film-thumb" id="sc-film-open" hidden>
@@ -342,28 +366,39 @@ figure.night .msg:nth-of-type(4) { animation-delay: 2.2s; }
     </ol>
   </section>
 
-  <!-- The link is the public response URL of the form, not the editor URL: a QR with the editor
-       URL would let anyone open the form for editing. The QR below encodes this same URL;
-       regenerate it (error correction M) if the URL ever changes. This page and its two
-       translations are published at https://smartchargeapp.com/ by
-       .github/workflows/publish-site.yml. -->
-  <section class="try">
+  <!-- The sign-up form (#654). It posts to the waitlist Worker at alta.smartchargeapp.com
+       (buca1821/smartcharge-waitlist), which keeps the answers in D1. With JavaScript the result
+       shows in place; without it the Worker redirects back here to #alta-ok or #alta-error, which
+       CSS shows with :target. policy_version is the date of the privacy policy the visitor accepts:
+       change it with docs/legal/privacidad.md. This page and its two translations are published at
+       https://smartchargeapp.com/ by .github/workflows/publish-site.yml. -->
+  <section class="try" id="probar" aria-labelledby="probar-titulo">
     <div class="try-copy">
-      <h2>I want to try it</h2>
-      <p>Leave your contact details and we will let you know when you can try it. We will use them only for that.</p>
-      <p>We are starting with Tesla. If you have another car, sign up anyway: it helps us decide which one comes next.</p>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSegVBkytMitAPOmX4jONG4cud7cyW_b4FZg2fkfhePeDCZXfw/viewform" target="_blank" rel="noopener">Sign me up</a>
+      <h2 id="probar-titulo">I want to try it</h2>
+      <p>Leave your contact details and we will let you know when you can try it.</p>
+      <p>We are starting with Tesla. If you have another car, sign up anyway. Knowing which car and which charger you have helps us decide which ones to support next and whom to invite first. We will not use your details for anything else.</p>
+      <p class="try-legal">Controller: Luis Enrique López Martínez. Your answers are stored with Cloudflare, inside the European Union, and deleted one year later at the latest. To see, correct or delete them, write to <a href="mailto:support@smartchargeapp.com">support@smartchargeapp.com</a>. The full details are in the <a href="/en/privacy/">privacy policy</a>.</p>
     </div>
-    <figure class="try-qr">
-      <svg viewBox="0 0 49 49" shape-rendering="crispEdges" role="img" aria-label="QR code for the form to try SmartCharge">
-        <rect width="49" height="49" fill="#ffffff"/>
-        <path fill="#131c2b" d="M4 4h7v1h-7zM12 4h3v1h-3zM19 4h2v1h-2zM22 4h1v1h-1zM25 4h8v1h-8zM36 4h1v1h-1zM38 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h3v1h-3zM18 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM28 5h2v1h-2zM32 5h2v1h-2zM35 5h1v1h-1zM38 5h1v1h-1zM44 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h3v1h-3zM17 6h7v1h-7zM25 6h1v1h-1zM30 6h1v1h-1zM33 6h1v1h-1zM35 6h2v1h-2zM38 6h1v1h-1zM40 6h3v1h-3zM44 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h2v1h-2zM16 7h1v1h-1zM18 7h2v1h-2zM21 7h1v1h-1zM25 7h3v1h-3zM29 7h4v1h-4zM34 7h1v1h-1zM38 7h1v1h-1zM40 7h3v1h-3zM44 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h5v1h-5zM21 8h1v1h-1zM29 8h1v1h-1zM32 8h1v1h-1zM35 8h1v1h-1zM38 8h1v1h-1zM40 8h3v1h-3zM44 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM16 9h2v1h-2zM20 9h2v1h-2zM23 9h1v1h-1zM26 9h1v1h-1zM28 9h1v1h-1zM32 9h1v1h-1zM35 9h1v1h-1zM38 9h1v1h-1zM44 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM38 10h7v1h-7zM12 11h3v1h-3zM16 11h3v1h-3zM20 11h3v1h-3zM24 11h2v1h-2zM28 11h1v1h-1zM30 11h4v1h-4zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h4v1h-4zM15 12h3v1h-3zM21 12h1v1h-1zM24 12h2v1h-2zM28 12h1v1h-1zM33 12h1v1h-1zM35 12h7v1h-7zM44 12h1v1h-1zM4 13h1v1h-1zM7 13h3v1h-3zM11 13h1v1h-1zM14 13h2v1h-2zM21 13h2v1h-2zM24 13h1v1h-1zM27 13h1v1h-1zM30 13h3v1h-3zM34 13h1v1h-1zM38 13h4v1h-4zM44 13h1v1h-1zM4 14h3v1h-3zM8 14h1v1h-1zM10 14h1v1h-1zM12 14h3v1h-3zM17 14h2v1h-2zM20 14h2v1h-2zM24 14h1v1h-1zM26 14h2v1h-2zM30 14h3v1h-3zM34 14h1v1h-1zM36 14h1v1h-1zM38 14h2v1h-2zM44 14h1v1h-1zM4 15h1v1h-1zM11 15h1v1h-1zM13 15h2v1h-2zM17 15h1v1h-1zM19 15h4v1h-4zM24 15h5v1h-5zM33 15h1v1h-1zM35 15h4v1h-4zM41 15h1v1h-1zM43 15h2v1h-2zM4 16h5v1h-5zM10 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM20 16h2v1h-2zM24 16h6v1h-6zM31 16h1v1h-1zM36 16h2v1h-2zM44 16h1v1h-1zM4 17h1v1h-1zM6 17h4v1h-4zM13 17h1v1h-1zM15 17h2v1h-2zM23 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM31 17h2v1h-2zM34 17h1v1h-1zM40 17h1v1h-1zM5 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM17 18h1v1h-1zM19 18h2v1h-2zM22 18h2v1h-2zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM31 18h1v1h-1zM33 18h2v1h-2zM37 18h3v1h-3zM41 18h1v1h-1zM44 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM11 19h2v1h-2zM15 19h1v1h-1zM18 19h1v1h-1zM20 19h2v1h-2zM23 19h4v1h-4zM30 19h4v1h-4zM41 19h1v1h-1zM43 19h2v1h-2zM4 20h4v1h-4zM10 20h1v1h-1zM12 20h1v1h-1zM16 20h2v1h-2zM19 20h3v1h-3zM26 20h1v1h-1zM28 20h1v1h-1zM31 20h3v1h-3zM36 20h1v1h-1zM39 20h1v1h-1zM8 21h1v1h-1zM12 21h3v1h-3zM18 21h1v1h-1zM21 21h2v1h-2zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM31 21h1v1h-1zM34 21h2v1h-2zM37 21h4v1h-4zM44 21h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM9 22h4v1h-4zM14 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h9v1h-9zM34 22h1v1h-1zM39 22h1v1h-1zM41 22h2v1h-2zM44 22h1v1h-1zM5 23h2v1h-2zM8 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM23 23h4v1h-4zM28 23h1v1h-1zM30 23h2v1h-2zM33 23h4v1h-4zM39 23h1v1h-1zM41 23h1v1h-1zM43 23h1v1h-1zM8 24h4v1h-4zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h2v1h-2zM23 24h2v1h-2zM27 24h1v1h-1zM32 24h3v1h-3zM37 24h1v1h-1zM40 24h2v1h-2zM6 25h2v1h-2zM9 25h1v1h-1zM13 25h5v1h-5zM20 25h1v1h-1zM22 25h2v1h-2zM25 25h1v1h-1zM30 25h1v1h-1zM32 25h3v1h-3zM36 25h1v1h-1zM38 25h3v1h-3zM42 25h1v1h-1zM44 25h1v1h-1zM5 26h2v1h-2zM10 26h8v1h-8zM22 26h1v1h-1zM27 26h6v1h-6zM34 26h1v1h-1zM36 26h2v1h-2zM41 26h1v1h-1zM44 26h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM15 27h3v1h-3zM20 27h2v1h-2zM24 27h3v1h-3zM28 27h1v1h-1zM30 27h8v1h-8zM41 27h1v1h-1zM4 28h1v1h-1zM7 28h9v1h-9zM17 28h2v1h-2zM21 28h1v1h-1zM23 28h4v1h-4zM28 28h1v1h-1zM33 28h1v1h-1zM36 28h2v1h-2zM39 28h1v1h-1zM42 28h1v1h-1zM5 29h3v1h-3zM9 29h1v1h-1zM12 29h1v1h-1zM18 29h3v1h-3zM22 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM29 29h3v1h-3zM34 29h1v1h-1zM36 29h1v1h-1zM40 29h1v1h-1zM42 29h1v1h-1zM44 29h1v1h-1zM4 30h2v1h-2zM8 30h7v1h-7zM17 30h3v1h-3zM21 30h2v1h-2zM24 30h1v1h-1zM26 30h4v1h-4zM31 30h1v1h-1zM33 30h1v1h-1zM36 30h4v1h-4zM44 30h1v1h-1zM4 31h1v1h-1zM7 31h2v1h-2zM12 31h1v1h-1zM14 31h1v1h-1zM16 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM23 31h3v1h-3zM28 31h1v1h-1zM30 31h1v1h-1zM32 31h5v1h-5zM39 31h3v1h-3zM43 31h1v1h-1zM5 32h1v1h-1zM8 32h1v1h-1zM10 32h3v1h-3zM14 32h1v1h-1zM17 32h2v1h-2zM25 32h2v1h-2zM37 32h1v1h-1zM43 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM8 33h1v1h-1zM11 33h2v1h-2zM14 33h1v1h-1zM16 33h4v1h-4zM21 33h4v1h-4zM26 33h2v1h-2zM30 33h3v1h-3zM34 33h2v1h-2zM37 33h1v1h-1zM39 33h5v1h-5zM7 34h4v1h-4zM14 34h1v1h-1zM19 34h1v1h-1zM24 34h1v1h-1zM27 34h2v1h-2zM31 34h2v1h-2zM37 34h1v1h-1zM40 34h3v1h-3zM44 34h1v1h-1zM7 35h2v1h-2zM11 35h1v1h-1zM16 35h1v1h-1zM20 35h3v1h-3zM25 35h2v1h-2zM28 35h1v1h-1zM30 35h1v1h-1zM33 35h3v1h-3zM37 35h1v1h-1zM40 35h1v1h-1zM44 35h1v1h-1zM4 36h3v1h-3zM9 36h2v1h-2zM12 36h2v1h-2zM15 36h2v1h-2zM18 36h2v1h-2zM21 36h1v1h-1zM23 36h2v1h-2zM26 36h2v1h-2zM29 36h1v1h-1zM33 36h1v1h-1zM36 36h6v1h-6zM12 37h1v1h-1zM14 37h4v1h-4zM20 37h1v1h-1zM22 37h1v1h-1zM25 37h2v1h-2zM29 37h1v1h-1zM31 37h3v1h-3zM35 37h2v1h-2zM40 37h1v1h-1zM43 37h2v1h-2zM4 38h7v1h-7zM12 38h3v1h-3zM16 38h3v1h-3zM20 38h2v1h-2zM27 38h5v1h-5zM34 38h1v1h-1zM36 38h1v1h-1zM38 38h1v1h-1zM40 38h2v1h-2zM44 38h1v1h-1zM4 39h1v1h-1zM10 39h1v1h-1zM13 39h1v1h-1zM16 39h1v1h-1zM18 39h6v1h-6zM26 39h1v1h-1zM28 39h1v1h-1zM31 39h1v1h-1zM33 39h4v1h-4zM40 39h2v1h-2zM4 40h1v1h-1zM6 40h3v1h-3zM10 40h1v1h-1zM12 40h1v1h-1zM15 40h2v1h-2zM20 40h1v1h-1zM22 40h1v1h-1zM26 40h1v1h-1zM28 40h1v1h-1zM32 40h2v1h-2zM35 40h6v1h-6zM42 40h3v1h-3zM4 41h1v1h-1zM6 41h3v1h-3zM10 41h1v1h-1zM13 41h1v1h-1zM15 41h1v1h-1zM18 41h4v1h-4zM27 41h1v1h-1zM30 41h3v1h-3zM39 41h1v1h-1zM41 41h2v1h-2zM44 41h1v1h-1zM4 42h1v1h-1zM6 42h3v1h-3zM10 42h1v1h-1zM13 42h1v1h-1zM17 42h6v1h-6zM24 42h1v1h-1zM26 42h6v1h-6zM35 42h3v1h-3zM44 42h1v1h-1zM4 43h1v1h-1zM10 43h1v1h-1zM15 43h1v1h-1zM18 43h2v1h-2zM25 43h1v1h-1zM27 43h2v1h-2zM30 43h5v1h-5zM36 43h1v1h-1zM38 43h2v1h-2zM41 43h1v1h-1zM43 43h2v1h-2zM4 44h7v1h-7zM12 44h4v1h-4zM17 44h2v1h-2zM22 44h1v1h-1zM24 44h3v1h-3zM28 44h1v1h-1zM31 44h3v1h-3zM35 44h3v1h-3zM39 44h3v1h-3zM43 44h1v1h-1z"/>
-      </svg>
-      <figcaption>Scan the QR code</figcaption>
-    </figure>
+    <div class="try-side">
+      <p class="try-error" id="alta-error" tabindex="-1">The form could not be sent. Check your details and try again, or write to us at <a href="mailto:support@smartchargeapp.com">support@smartchargeapp.com</a>.</p>
+      <form class="try-form" action="https://alta.smartchargeapp.com/" method="post">
+        <input type="hidden" name="lang" value="en">
+        <input type="hidden" name="policy_version" value="2026-12-02">
+        <label class="field"><span>Email</span><input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+        <label class="field"><span>Name <span class="opt">(optional)</span></span><input type="text" name="name" maxlength="120" autocomplete="name"></label>
+        <label class="field"><span>Which electric car you have <span class="opt">(optional)</span></span><input type="text" name="car" maxlength="120" placeholder="For example, Tesla Model 3"></label>
+        <label class="field"><span>Which charger you have at home <span class="opt">(optional)</span></span><input type="text" name="charger" maxlength="120" placeholder="For example, Wallbox Pulsar Plus"></label>
+        <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I have read the <a href="/en/privacy/">privacy policy</a> and agree that SmartCharge keeps these details to let me know and to decide which cars and chargers to support.</span></label>
+        <button class="btn" type="submit">Sign me up</button>
+        <p class="try-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="try-done" id="alta-ok" tabindex="-1">Done, you are signed up. We will write to you when you can try SmartCharge.</p>
+    </div>
   </section>
 
   <p class="who">For electric cars and chargers compatible with the app. What SmartCharge can do for you depends on the car and the charger you have.</p>
+  <footer class="foot"><a href="/en/privacy/">Privacy policy</a><a href="mailto:support@smartchargeapp.com">support@smartchargeapp.com</a></footer>
 </div>
 
 <script>
@@ -438,6 +473,43 @@ figure.night .msg:nth-of-type(4) { animation-delay: 2.2s; }
   video.addEventListener('ended', close);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && root.classList.contains('sc-intro')) { close(); }
+  });
+})();
+</script>
+<script>
+/* The sign-up form: sends in place and shows the result without leaving the page.
+   Without this script the form still posts, and the Worker redirects back to #alta-ok or #alta-error. */
+(function () {
+  var form = document.querySelector('.try-form');
+  if (!form || !window.fetch || !window.URLSearchParams) { return; }
+  var MESSAGES = {
+    sending: 'Sending…',
+    invalid_email: 'Check the email address: it does not look valid.',
+    consent_required: 'Tick the privacy policy box to sign up.',
+    rate_limited: 'You have sent several forms in a row. Wait a minute and try again.',
+    generic: 'The form could not be sent. Try again in a while, or write to us at support@smartchargeapp.com.'
+  };
+  var section = form.closest('.try');
+  var status = form.querySelector('.try-status');
+  var button = form.querySelector('button[type="submit"]');
+  var done = document.getElementById('alta-ok');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = MESSAGES.sending;
+    fetch(form.action, { method: 'POST', headers: { accept: 'application/json' }, body: new URLSearchParams(new FormData(form)) })
+      .then(function (response) { return response.json(); })
+      .then(function (result) {
+        if (!result || !result.ok) { throw result || {}; }
+        status.textContent = '';
+        section.classList.add('is-done');
+        done.classList.add('is-shown');
+        done.focus();
+      })
+      .catch(function (failure) {
+        status.textContent = MESSAGES[failure && failure.error] || MESSAGES.generic;
+        button.disabled = false;
+      });
   });
 })();
 </script>
