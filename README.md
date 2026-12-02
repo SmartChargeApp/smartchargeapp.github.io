@@ -1,12 +1,19 @@
 # smartchargeapp.github.io
 
-Public site of SmartCharge: <https://smartchargeapp.github.io/>
+Public site of SmartCharge: <https://smartchargeapp.com/>
 
 ## What is served
 
 - `index.html`, `ca/index.html`, `en/index.html`: the page that states what
   SmartCharge is for the user, in Spanish, Catalan and English. The site root is
-  the Spanish page; the other two live under `/ca/` and `/en/`.
+  the Spanish page; the other two live under `/ca/` and `/en/`. Each one ends
+  with the form to sign up to try SmartCharge, which posts to
+  `https://alta.smartchargeapp.com/`, a Cloudflare Worker whose code is in
+  `buca1821/smartcharge-waitlist`. No form script or service is loaded from a
+  third party.
+- `privacidad/index.html`, `ca/privacitat/index.html`, `en/privacy/index.html`:
+  the privacy policy, in the same three languages. It describes what the form
+  collects and what the Worker does with it.
 - `favicon.png`, `apple-touch-icon.png`: the app icon.
 - `media/`: the short film of the idea page, wide (16:9) and tall (4:5, reframed
   for the phone), in Spanish, Catalan and English (`corto-<lang>.mp4`,
@@ -32,15 +39,17 @@ Public site of SmartCharge: <https://smartchargeapp.github.io/>
 
 ## Where the pages come from
 
-The pages are generated from the idea-page fragments in `buca1821/SmartCharge`
-(`docs/producto/la-idea-de-smartcharge.html` and its `.ca.html` and `.en.html`
-versions) by `scripts/build-site.py` in that repository. The generator lives
+The pages are generated from sources in `buca1821/SmartCharge` by
+`scripts/build-site.py` in that repository: the home pages from the idea-page
+fragments (`docs/producto/la-idea-de-smartcharge.html` and its `.ca.html` and
+`.en.html` versions), and the privacy policy from its Markdown
+(`docs/legal/privacidad.md` and its `.ca.md` and `.en.md` translations). The generator lives
 there and not here, so the code that runs with the deploy key is reviewed in
 SmartCharge.
 
 The workflow `.github/workflows/publish-site.yml` in `buca1821/SmartCharge`
 regenerates and commits these pages when `main` changes something under
-`docs/producto/`. It pushes here with a write deploy key scoped to this
+`docs/producto/` or `docs/legal/`. It pushes here with a write deploy key scoped to this
 repository; a regeneration that changes nothing does not commit. Its output is
 noindex on purpose.
 
@@ -51,11 +60,14 @@ hand from a SmartCharge checkout:
 
 The two icons are generated once from the app icon and do not change with the
 page. The files under `media/` are committed here by hand for the same reason:
-`build-site.py` writes only the three pages, so the workflow never touches them.
+`build-site.py` writes only the six pages, so the workflow never touches them.
 
 ## Checks after a change
 
-- <https://smartchargeapp.github.io/> serves the idea page.
-- <https://smartchargeapp.github.io/ca/> and `/en/` serve the other two.
-- <https://smartchargeapp.github.io/.well-known/appspecific/com.tesla.3p.public-key.pem>
+- <https://smartchargeapp.com/> serves the idea page, and its form posts to
+  `https://alta.smartchargeapp.com/`.
+- <https://smartchargeapp.com/ca/> and `/en/` serve the other two.
+- <https://smartchargeapp.com/privacidad/>, `/ca/privacitat/` and `/en/privacy/`
+  serve the privacy policy.
+- <https://smartchargeapp.com/.well-known/appspecific/com.tesla.3p.public-key.pem>
   still serves the key with status 200.
