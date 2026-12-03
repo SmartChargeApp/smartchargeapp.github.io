@@ -127,6 +127,8 @@ h2 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-heig
 .try:has(.try-done:target) .try-side, .try.is-done .try-side { order: -1; }
 .try:has(.try-done:target) .try-copy > :not(.try-legal), .try.is-done .try-copy > :not(.try-legal) { display: none; }
 .try:has(.try-done:target) .try-legal, .try.is-done .try-legal { margin-top: 0; }
+/* And the button at the top that leads to the form goes too. */
+body:has(.try-done:target) .cta, body:has(.try.is-done) .cta { display: none; }
 @media (max-width: 48rem) { .try { grid-template-columns: minmax(0, 1fr); } }
 
 /* Footer: the privacy policy and the contact address. */
