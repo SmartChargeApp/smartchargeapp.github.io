@@ -14,10 +14,12 @@ comando de compilación y sirve la raíz del repositorio tal cual. Cada push a
 `smartchargeapp.com` y `www.smartchargeapp.com`, y también en
 <https://smartchargeapp-github-io.pages.dev>, que no pasa por esos dos dominios.
 
-Hasta el 2026-12-21, GitHub Pages sigue encendido en este repositorio como
-vuelta atrás, y por eso el repositorio guarda todavía el fichero `CNAME`. Cómo
-se vuelve a GitHub Pages lo dice `docs/INFRAESTRUCTURA.md`, sección 1, en
-`buca1821/SmartCharge`.
+GitHub Pages quedó encendido en este repositorio como vuelta atrás hasta el
+2026-12-21. Ese día una tarea programada del dueño borra el fichero `CNAME` con
+un PR y apaga GitHub Pages, si antes comprueba que Cloudflare Pages sirve la
+web. Mientras `CNAME` siga en el repositorio, GitHub Pages sigue encendido. Cómo
+se comprueba y cómo se vuelve a GitHub Pages lo dice `docs/INFRAESTRUCTURA.md`,
+sección 1, en `buca1821/SmartCharge`.
 
 ## What is served
 
@@ -59,9 +61,8 @@ se vuelve a GitHub Pages lo dice `docs/INFRAESTRUCTURA.md`, sección 1, en
   which would give Google the visitor's IP address. The fragments in SmartCharge
   keep the Google Fonts link for their previews; `build-site.py` swaps it for
   `/fonts/fonts.css`. SIL Open Font License 1.1, in the two `OFL-*.txt` files.
-- `.nojekyll`: hace que GitHub Pages, la vuelta atrás hasta el 2026-12-21,
-  sirva `.well-known/` y las páginas generadas tal cual. Cloudflare Pages no lo
-  usa.
+- `.nojekyll`: hace que GitHub Pages, si alguna vez se vuelve a él, sirva
+  `.well-known/` y las páginas generadas tal cual. Cloudflare Pages no lo usa.
 - `.well-known/appspecific/com.tesla.3p.public-key.pem`: the public key Tesla
   reads when a car is paired with the app. **Do not move, edit or rename it**:
   Tesla looks for that exact path, and a missing file stops new pairings.
