@@ -31,6 +31,16 @@ se vuelve a GitHub Pages lo dice `docs/INFRAESTRUCTURA.md`, sección 1, en
 - `privacidad/index.html`, `ca/privacitat/index.html`, `en/privacy/index.html`:
   the privacy policy, in the same three languages. It describes what the form
   collects and what the Worker does with it.
+- `terminos/index.html`, `ca/termes/index.html`, `en/terms/index.html`: the
+  terms of service, in the same three languages.
+- `soporte/index.html`, `ca/suport/index.html`, `en/support/index.html`: the
+  support page, in the same three languages.
+- `404.html`: the page Cloudflare Pages serves, with status 404, at any address
+  this repository does not have. It speaks the three languages at once and is
+  noindex. Without it, Cloudflare Pages answers every such address with the home
+  page and status 200.
+- `robots.txt`, `sitemap.xml`: let every crawler in and list the twelve pages
+  above with their versions in the other two languages.
 - `favicon.png`, `apple-touch-icon.png`: the app icon.
 - `media/`: the short film of the idea page, wide (16:9) and tall (4:5, reframed
   for the phone), in Spanish, Catalan and English (`corto-<lang>.mp4`,
@@ -62,15 +72,19 @@ The pages are generated from sources in `buca1821/SmartCharge` by
 `scripts/build-site.py` in that repository: the home pages from the idea-page
 fragments (`docs/producto/la-idea-de-smartcharge.html` and its `.ca.html` and
 `.en.html` versions), and the privacy policy from its Markdown
-(`docs/legal/privacidad.md` and its `.ca.md` and `.en.md` translations). The generator lives
+(`docs/legal/privacidad.md` and its `.ca.md` and `.en.md` translations), and
+likewise the terms of service (`terminos*.md`) and the support page
+(`soporte*.md`). The generator lives
 there and not here, so the code that runs with the deploy key is reviewed in
 SmartCharge.
 
 The workflow `.github/workflows/publish-site.yml` in `buca1821/SmartCharge`
 regenerates and commits these pages when `main` changes something under
 `docs/producto/` or `docs/legal/`. It pushes here with a write deploy key scoped to this
-repository; a regeneration that changes nothing does not commit. Its output is
-noindex on purpose.
+repository; a regeneration that changes nothing does not commit. Search
+engines may index the pages since SmartCharge#651, and the generator also writes
+`robots.txt` and `sitemap.xml` (SmartCharge#842). Only `404.html` is noindex,
+because it has no address of its own.
 
 Do not edit the HTML here: the next publication overwrites it. To regenerate by
 hand from a SmartCharge checkout:
@@ -79,7 +93,8 @@ hand from a SmartCharge checkout:
 
 The two icons are generated once from the app icon and do not change with the
 page. The files under `media/` are committed here by hand for the same reason:
-`build-site.py` writes only the six pages, so the workflow never touches them.
+`build-site.py` writes only the twelve pages, `404.html`, `robots.txt` and
+`sitemap.xml`, so the workflow never touches them.
 
 ## Checks after a change
 
@@ -88,5 +103,15 @@ page. The files under `media/` are committed here by hand for the same reason:
 - <https://smartchargeapp.com/ca/> and `/en/` serve the other two.
 - <https://smartchargeapp.com/privacidad/>, `/ca/privacitat/` and `/en/privacy/`
   serve the privacy policy.
+- <https://smartchargeapp.com/terminos/>, `/ca/termes/` and `/en/terms/` serve
+  the terms of service.
+- <https://smartchargeapp.com/soporte/>, `/ca/suport/` and `/en/support/` serve
+  the support page.
+- <https://smartchargeapp.com/robots.txt> and
+  <https://smartchargeapp.com/sitemap.xml> serve with status 200, and the
+  sitemap lists the twelve pages.
+- An address the site does not have, such as
+  <https://smartchargeapp.com/no-existe/>, answers with status 404 and the page
+  of `404.html`, not with the home page.
 - <https://smartchargeapp.com/.well-known/appspecific/com.tesla.3p.public-key.pem>
   still serves the key with status 200.
