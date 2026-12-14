@@ -248,7 +248,7 @@ figure.night .msg:nth-of-type(4) { animation-delay: 2.2s; }
       <button type="button" class="intro-skip" id="sc-intro-skip">Saltar</button>
     </div>
   </div>
-  <script>/* Once per browser; a link ending in #intro always shows it. */ try { if (location.hash === '#intro' || !localStorage.getItem('sc-intro-visto')) { document.documentElement.classList.add('sc-intro'); } } catch (e) { document.documentElement.classList.add('sc-intro'); }</script>
+  <script>/* Once per visit: the flag lives in sessionStorage, which the browser clears with the tab (#852); a link ending in #intro always shows it. */ try { if (location.hash === '#intro' || !sessionStorage.getItem('sc-intro-visto')) { document.documentElement.classList.add('sc-intro'); } } catch (e) { document.documentElement.classList.add('sc-intro'); }</script>
   <header class="head">
     <nav class="langs" aria-label="Idioma de la página">
       <a href="/" hreflang="es" lang="es" aria-current="page">ES</a>
@@ -439,7 +439,7 @@ figure.night .msg:nth-of-type(4) { animation-delay: 2.2s; }
   function close() {
     if (closing) { return; }
     closing = true;
-    try { localStorage.setItem('sc-intro-visto', '1'); } catch (e) {}
+    try { sessionStorage.setItem('sc-intro-visto', '1'); } catch (e) {}
     try { video.pause(); } catch (e) {}
     box.classList.add('is-leaving');
     setTimeout(function () {
