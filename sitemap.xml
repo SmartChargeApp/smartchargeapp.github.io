@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://smartchargeapp.com/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smartchargeapp.com/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smartchargeapp.com/ca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartchargeapp.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchargeapp.com/"/>
+  </url>
+  <url>
+    <loc>https://smartchargeapp.com/ca/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smartchargeapp.com/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smartchargeapp.com/ca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartchargeapp.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchargeapp.com/"/>
+  </url>
+  <url>
+    <loc>https://smartchargeapp.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smartchargeapp.com/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smartchargeapp.com/ca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartchargeapp.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchargeapp.com/"/>
+  </url>
+  <url>
+    <loc>https://smartchargeapp.com/privacidad/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smartchargeapp.com/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smartchargeapp.com/ca/privacitat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartchargeapp.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchargeapp.com/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://smartchargeapp.com/ca/privacitat/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smartchargeapp.com/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smartchargeapp.com/ca/privacitat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartchargeapp.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchargeapp.com/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://smartchargeapp.com/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smartchargeapp.com/privacidad/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smartchargeapp.com/ca/privacitat/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartchargeapp.com/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchargeapp.com/privacidad/"/>
+  </url>
+  <url>
+    <loc>https://smartchargeapp.com/terminos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smartchargeapp.com/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smartchargeapp.com/ca/termes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartchargeapp.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchargeapp.com/terminos/"/>
+  </url>
+  <url>
+    <loc>https://smartchargeapp.com/ca/termes/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smartchargeapp.com/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smartchargeapp.com/ca/termes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartchargeapp.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchargeapp.com/terminos/"/>
+  </url>
+  <url>
+    <loc>https://smartchargeapp.com/en/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smartchargeapp.com/terminos/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smartchargeapp.com/ca/termes/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartchargeapp.com/en/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchargeapp.com/terminos/"/>
+  </url>
+  <url>
+    <loc>https://smartchargeapp.com/soporte/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smartchargeapp.com/soporte/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smartchargeapp.com/ca/suport/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartchargeapp.com/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchargeapp.com/soporte/"/>
+  </url>
+  <url>
+    <loc>https://smartchargeapp.com/ca/suport/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smartchargeapp.com/soporte/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smartchargeapp.com/ca/suport/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartchargeapp.com/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchargeapp.com/soporte/"/>
+  </url>
+  <url>
+    <loc>https://smartchargeapp.com/en/support/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://smartchargeapp.com/soporte/"/>
+    <xhtml:link rel="alternate" hreflang="ca" href="https://smartchargeapp.com/ca/suport/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://smartchargeapp.com/en/support/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://smartchargeapp.com/soporte/"/>
+  </url>
+</urlset>
