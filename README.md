@@ -11,8 +11,15 @@ Cloudflare de SmartCharge, la misma que tiene la zona DNS de
 `smartchargeapp.com`. El proyecto está conectado a la rama `main`, no tiene
 comando de compilación y sirve la raíz del repositorio tal cual. Cada push a
 `main` despliega la web sin intervención de nadie. El proyecto responde en
-`smartchargeapp.com` y `www.smartchargeapp.com`, y también en
-<https://smartchargeapp-github-io.pages.dev>, que no pasa por esos dos dominios.
+`smartchargeapp.com` y también en
+<https://smartchargeapp-github-io.pages.dev>, que no pasa por
+`smartchargeapp.com`.
+
+Desde el 2026-12-21, `www.smartchargeapp.com` redirige a `smartchargeapp.com`
+con un código 301, salvo en las rutas que empiezan por `/.well-known/`, que
+responden 200 con `www` y sin `www`. La regla de Cloudflare que hace la
+redirección la describe `docs/INFRAESTRUCTURA.md`, sección 1, en
+`buca1821/SmartCharge`.
 
 GitHub Pages quedó encendido en este repositorio como vuelta atrás hasta el
 2026-12-21. Ese día una tarea programada del dueño borra el fichero `CNAME` con
