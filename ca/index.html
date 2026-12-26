@@ -92,8 +92,6 @@ h2 { font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-heig
 .txt p { margin: 0; color: var(--muted); }
 
 .panels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem 1.5rem; }
-/* Two cards the size of the three above them, not two wider ones. */
-.panels.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: calc((100% - 3rem) / 3 * 2 + 1.5rem); }
 .panels li { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
 
 .who { margin: 0; color: var(--muted); }
@@ -210,28 +208,23 @@ figure.loop video { display: block; width: 100%; height: 100%; object-fit: cover
 /* Both images of the pair keep the cards' proportion, so the two columns line up. */
 .pair figure { aspect-ratio: 240 / 170; display: flex; align-items: center; overflow: hidden; }
 
-/* The one image with words, drawn in the short's night instead of filmed, so it can be translated.
-   Its three messages appear one after another, and stay put with reduced motion. */
-figure.night { background: linear-gradient(#0e1630, #18224a 60%, #2a3466); overflow: hidden; }
-figure.night .stars circle { fill: #e9edf5; opacity: 0.7; }
-figure.night .ln { fill: #0d1424; stroke: #e9edf5; stroke-width: 1.6; }
-figure.night text { font-family: var(--display); font-weight: 700; }
-figure.night .t-r { font-size: 11.5px; }
-figure.night .t-bang { font-size: 12px; }
-figure.night text { fill: #e9edf5; }
-figure.night .gold { fill: var(--charge); filter: drop-shadow(0 0 3px rgba(255, 184, 51, 0.85)); }
-figure.night .warn { fill: #f3e6bd; }
-figure.night .t-bang { fill: #0b111d; }
-figure.night .msg { animation: sc-msg 9s ease-in-out infinite both; }
-figure.night .msg:nth-of-type(3) { animation-delay: 1.1s; }
-figure.night .msg:nth-of-type(4) { animation-delay: 2.2s; }
-@keyframes sc-msg { 0% { opacity: 0; transform: translateY(6px); } 6% { opacity: 1; transform: none; } 78% { opacity: 1; } 88%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { figure.night .msg { animation: none; } }
+/* What SmartCharge says, under the loop that shows it. The loops carry no words, so every language uses the same ones. */
+.wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: center; }
+.decisions { gap: 1.5rem; }
+.decisions .txt { max-width: 42rem; }
+.say { margin: 0; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.6rem; line-height: 1.35; color: var(--muted); }
+.say strong { display: block; font-family: var(--display); font-weight: 700; color: var(--ink); }
+.say svg { width: 1.5rem; height: 1.5rem; }
+.say .gold { fill: var(--charge); }
+.say .warn { fill: var(--ink); }
+.say .bang { fill: none; stroke: var(--bg); stroke-width: 2.6; stroke-linecap: round; }
 
 
-@media (max-width: 46rem) { .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } .panels.two { max-width: none; } }
+@media (max-width: 46rem) { .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .pair { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 30rem) { .panels, .panels.two { grid-template-columns: minmax(0, 1fr); } .panels figure { max-width: 22rem; } }
+@media (max-width: 46rem) { .panels.said { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } .panels.said figure { max-width: 26rem; } }
+@media (max-width: 40rem) { .wide { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } }
+@media (max-width: 30rem) { .panels { grid-template-columns: minmax(0, 1fr); } .panels figure { max-width: 22rem; } }
 </style>
 </head>
 <body>
@@ -339,45 +332,40 @@ figure.night .msg:nth-of-type(4) { animation-delay: 2.2s; }
 
   <section class="block">
     <p class="label">I a més</p>
-    <ol class="panels two">
+    <div class="wide">
+      <figure class="loop" role="img" aria-label="Una persona deixa una maleta al costat del cotxe. A l’alba, la bateria és plena.">
+        <video muted loop playsinline preload="none" poster="/media/loop-viaje.jpg" data-src="/media/loop-viaje.mp4" aria-hidden="true"></video>
+      </figure>
+      <div class="txt">
+        <h2>S’adapta als teus plans</h2>
+        <p>Els teus dies no són tots iguals, i SmartCharge s’adapta quan els teus plans canvien. Per exemple, si fas un viatge, li dius quin dia surts i a quina hora, i aquell dia tens la bateria plena.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block decisions">
+    <div class="txt">
+      <h2>T’explica cada decisió</h2>
+      <p>Sempre pots saber quanta càrrega tindrà el teu cotxe i per què. Si un dia el cotxe no estarà a punt a l’hora que el necessites, SmartCharge t’avisa amb temps perquè puguis reaccionar.</p>
+    </div>
+    <ol class="panels said">
       <li>
-        <figure class="loop" role="img" aria-label="Una persona deixa una maleta al costat del cotxe. A l’alba, la bateria és plena.">
-          <video muted loop playsinline preload="none" poster="/media/loop-viaje.jpg" data-src="/media/loop-viaje.mp4" aria-hidden="true"></video>
+        <figure class="loop" role="img" aria-label="Una persona endolla el cotxe. La bateria ja té de sobres per al trajecte de demà i el cotxe no carrega.">
+          <video muted loop playsinline preload="none" poster="/media/loop-nocarga.jpg" data-src="/media/loop-nocarga.mp4" aria-hidden="true"></video>
         </figure>
-        <div class="txt">
-          <h2>S’adapta als teus plans</h2>
-          <p>Els teus dies no són tots iguals, i SmartCharge s’adapta quan els teus plans canvien. Per exemple, si fas un viatge, li dius quin dia surts i a quina hora, i aquell dia tens la bateria plena.</p>
-        </div>
+        <p class="say"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gold" d="M12 2 L14.6 9.4 L22 12 L14.6 14.6 L12 22 L9.4 14.6 L2 12 L9.4 9.4 Z"/></svg><span><strong>Avui no carrego.</strong> Tens bateria per a demà.</span></p>
       </li>
       <li>
-        <figure class="night">
-          <svg viewBox="0 0 240 170" role="img" aria-label="Tres missatges de SmartCharge: «Avui no carrego. Tens bateria per a demà», «Carrego de matinada: són les hores més barates» i l’avís «Endolla el cotxe avui: demà necessites més càrrega».">
-            <g class="stars" aria-hidden="true"><circle cx="14" cy="8" r="0.8"/><circle cx="60" cy="6" r="0.6"/><circle cx="118" cy="9" r="0.9"/><circle cx="176" cy="5" r="0.7"/><circle cx="232" cy="10" r="0.8"/><circle cx="236" cy="64" r="0.6"/><circle cx="4" cy="110" r="0.7"/><circle cx="236" cy="160" r="0.8"/><circle cx="6" cy="164" r="0.6"/></g>
-            <g class="msg">
-              <rect class="ln" x="10" y="12" width="220" height="42" rx="12"/>
-              <path class="gold" d="M27 25 L29.2 30.8 L35 33 L29.2 35.2 L27 41 L24.8 35.2 L19 33 L24.8 30.8 Z"/>
-              <text class="t-r" x="44" y="30">Avui no carrego.</text>
-              <text class="t-r" x="44" y="45">Tens bateria per a demà.</text>
-            </g>
-            <g class="msg">
-              <rect class="ln" x="10" y="64" width="220" height="42" rx="12"/>
-              <path class="gold" d="M27 77 L29.2 82.8 L35 85 L29.2 87.2 L27 93 L24.8 87.2 L19 85 L24.8 82.8 Z"/>
-              <text class="t-r" x="44" y="82">Carrego de matinada:</text>
-              <text class="t-r" x="44" y="97">són les hores més barates.</text>
-            </g>
-            <g class="msg">
-              <rect class="ln" x="10" y="116" width="220" height="42" rx="12"/>
-              <circle class="warn" cx="27" cy="137" r="9"/>
-              <text class="t-bang" x="27" y="141.5" text-anchor="middle">!</text>
-              <text class="t-r" x="44" y="134">Endolla el cotxe avui:</text>
-              <text class="t-r" x="44" y="149">demà necessites més càrrega.</text>
-            </g>
-          </svg>
+        <figure class="loop" role="img" aria-label="El cotxe espera endollat tota la nit i només carrega a les hores més barates.">
+          <video muted loop playsinline preload="none" poster="/media/loop-madrugada.jpg" data-src="/media/loop-madrugada.mp4" aria-hidden="true"></video>
         </figure>
-        <div class="txt">
-          <h2>T’explica cada decisió</h2>
-          <p>Sempre pots saber quanta càrrega tindrà el teu cotxe i per què. Si un dia el cotxe no estarà a punt a l’hora que el necessites, SmartCharge t’avisa amb temps perquè puguis reaccionar.</p>
-        </div>
+        <p class="say"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gold" d="M12 2 L14.6 9.4 L22 12 L14.6 14.6 L12 22 L9.4 14.6 L2 12 L9.4 9.4 Z"/></svg><span><strong>Carrego de matinada:</strong> són les hores més barates.</span></p>
+      </li>
+      <li>
+        <figure class="loop" role="img" aria-label="El cotxe està sense endollar i a la bateria li falta càrrega per a demà. Arriba un avís a casa, i una persona surt i endolla el cotxe.">
+          <video muted loop playsinline preload="none" poster="/media/loop-aviso.jpg" data-src="/media/loop-aviso.mp4" aria-hidden="true"></video>
+        </figure>
+        <p class="say"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="warn" cx="12" cy="12" r="10"/><path class="bang" d="M12 6.5v6.5M12 17v.1"/></svg><span><strong>Endolla el cotxe avui:</strong> demà necessites més càrrega.</span></p>
       </li>
     </ol>
   </section>
